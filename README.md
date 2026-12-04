@@ -292,9 +292,9 @@ flowchart LR
 - **Local calculations:** all debt math runs entirely on your machine; no financial data is sent to external servers.
 - **Groq API:** only your chat messages are transmitted; Groq's free tier is sufficient for normal usage.
 - **Session-only storage:** no financial data persists between sessions.
-- **Customization:** to customize AI responses, edit `core/prompts.py`. To expand the educational knowledge base, add text files to `data/financial_kb/`. Note that the code currently loads `.md`/`.txt` files from a `kb/` folder by default (`get_or_build_vectorstore(kb_dir="kb")`); neither folder is in the repo yet.
+- **Customization:** to customize AI responses, edit `core/prompts.py`. To expand the educational knowledge base, add `.md` or `.txt` files to a `kb/` folder at the project root; the code loads them from there by default (`get_or_build_vectorstore(kb_dir="kb")`). The folder is not in the repo yet, so create it.
 - **Model defaults:** `app2.py` and `app3.py` default `LLM_MODEL` to `llama-3.3-70b-versatile`; `core/education.py`, `core/education_rag.py` and `core/llm_explainer.py` fall back to `Gemma2-9b-It` if it is unset, so set `LLM_MODEL` explicitly.
-- `app2.py` also has a `python app2.py` entry point, but it passes the app object to `uvicorn.run(..., reload=True)`; use the `uvicorn app2:app --reload` command above instead.
+- `app2.py` can also be started with `python app2.py` (port 8000, auto-reload).
 - Recommended `.gitignore` entries (already included in the repo's `.gitignore`):
 
   ```
